@@ -1,0 +1,5 @@
+# Generated AOS build files
+/build/toolchain/sources/
+/build/toolchain/build/
+/build/toolchain/tools/
+/build/toolchain/sysroot/
