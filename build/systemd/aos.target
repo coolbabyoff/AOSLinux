@@ -7,6 +7,8 @@ After=network-online.target
 Wants=network-online.target
 
 [Install]
-# The boot default symlink (/etc/systemd/system/default.target -> aos.target) is
-# provisioned at install time. The final graphical target will be the AOS KDE
-# Plasma session (Wayland). See docs/ARCHITECTURE.md and desktop/.
+# Final AOS boot default: graphical desktop session (KDE Plasma / Wayland).
+# /etc/systemd/system/default.target -> graphical.target (via graphical-session.target
+# -> the AOS desktop session unit). See docs/ARCHITECTURE.md, desktop/ and
+# build/systemd/units/aos-desktop.service.
+WantedBy=graphical.target
