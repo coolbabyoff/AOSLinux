@@ -5,6 +5,10 @@ Modern Independent User Friendly Linux Operating System.
 </p>
 
 <p align="center">
+  <img src="AOSLOGO.png" alt="AOS Logo" width="220">
+</p>
+
+<p align="center">
 <img src="https://img.shields.io/badge/OS-AOS-172B8C?style=for-the-badge"/>
 <img src="https://img.shields.io/badge/Kernel-Linux-27CFCB?style=for-the-badge"/>
 <img src="https://img.shields.io/badge/Desktop-KDE%20Plasma-1D99F3?style=for-the-badge"/>
