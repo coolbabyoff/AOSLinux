@@ -1,0 +1,218 @@
+#!/usr/bin/env bash
+# AOS Package Manager (APM) — v0.1
+#
+# CLI natif AOS, gestion de paquets.
+# Voir :
+#   package-manager/README-APM.md
+#   package-manager/format/README-AOS-FORMAT.md
+#   package-manager/repositories/README-REPO.md
+#
+# Commandes v0.1 :
+#   apm --help
+#   apm search <pattern> [--dir <dir>]
+#   apm info <package>
+#   apm list
+#
+# Indépendant : aucun apt/dpkg/rpm en runtime AOS.
+
+set -u
+set -o pipefail
+
+APM_VERSION="0.1.0"
+APM_NAME="apm"
+APM_PACKAGES_DIR="${APM_PACKAGES_DIR:-/var/lib/aos/packages}"
+APM_STATE_FILE="${APM_STATE_FILE:-/var/lib/aos/installed}"
+
+PROG="apm"
+
+die() {
+  printf '%s: %s\n' "$PROG" "$1" >&2
+  exit "${2:-1}"
+}
+
+usage() {
+  cat <<'EOF'
+Usage: apm <command> [options]
+
+AOS Package Manager (APM) - native package management for AOS.
+
+Commands:
+  help                    Show this help message and exit
+  --help, -h             Show this help message and exit
+  search <pattern>       Search for packages in a package directory
+                          Options:
+                            --dir <dir>    package directory
+                                          (default: /var/lib/aos/packages)
+  info <package>         Show information about a package
+                          (installed first, then package directory)
+  list                   List installed packages
+
+Options:
+  --dir <dir>            Directory of packages (default: /var/lib/aos/packages)
+  -h, --help             Show help
+  -v, --version          Show version
+
+Environment:
+  APM_PACKAGES_DIR       Default package directory
+  APM_STATE_FILE         Installed packages state file
+                          (default: /var/lib/aos/installed)
+
+Examples:
+  apm --help
+  apm --version
+  apm search firefox
+  apm search chromium --dir /var/lib/aos/packages
+  apm info firefox
+  apm list
+
+Documentation:
+  package-manager/README-APM.md
+  package-manager/format/README-AOS-FORMAT.md
+  package-manager/repositories/README-REPO.md
+EOF
+}
+
+control_get() {
+  # $1 = key (ex: Package, Version, Architecture, Description)
+  # Sets CF_VALUE to the value ; returns 1 if the key is not found.
+  CF_VALUE="$(awk -v k="$1" 'BEGIN { FS = ": " } $1 == k { print $2; found = 1; exit } END { if (!found) exit 1 }' <<< "${CONTROL:-}")"
+}
+
+cmd_search() {
+  local pattern="${1:-}"
+  if [[ -z "$pattern" ]]; then
+    printf '%s: error: search requires a package pattern\n' "$PROG" >&2
+    return 2
+  fi
+  shift
+
+  local dir="$APM_PACKAGES_DIR"
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --dir)
+        if [[ $# -lt 2 ]]; then
+          printf '%s: error: --dir requires a directory\n' "$PROG" >&2
+          return 2
+        fi
+        dir="$2"
+        shift 2
+        ;;
+      *)
+        printf '%s: error: unknown option for search: %s\n' "$PROG" "$1" >&2
+        return 2
+        ;;
+    esac
+  done
+
+  if [[ ! -d "$dir" ]]; then
+    printf '%s: error: package directory not found: %s\n' "$PROG" "$dir" >&2
+    return 1
+  fi
+
+  local needle="${pattern,,}"
+  local file control name version arch desc
+  local matched=0
+
+  shopt -s nullglob
+  for file in "$dir"/*.aos; do
+    [[ -e "$file" ]] || continue
+    CONTROL="$(tar -xzOf "$file" ./control 2>/dev/null)" || continue
+    control_get Package || continue
+    name="$CF_VALUE"
+    control_get Version
+    version="${CF_VALUE:-}"
+    control_get Architecture
+    arch="${CF_VALUE:-x86_64}"
+    control_get Description
+    desc="${CF_VALUE:-}"
+
+    if [[ "${name,,}" == *"$needle"* || "${desc,,}" == *"$needle"* ]]; then
+      printf '%s %s %s\n' "$name" "$version" "$arch"
+      matched=1
+    fi
+  done
+  return 0
+}
+
+cmd_info() {
+  local package="${1:-}"
+  if [[ -z "$package" ]]; then
+    printf '%s: error: info requires a package name\n' "$PROG" >&2
+    return 2
+  fi
+
+  if [[ -f "$APM_STATE_FILE" ]]; then
+    local n v
+    while read -r n v; do
+      [[ -n "$n" ]] || continue
+      if [[ "${n,,}" == "${package,,}" ]]; then
+        printf 'Installed: %s %s\n' "$n" "$v"
+        return 0
+      fi
+    done < "$APM_STATE_FILE"
+  fi
+
+  local dir="$APM_PACKAGES_DIR"
+  local file control name version arch
+  shopt -s nullglob
+  for file in "$dir"/*.aos; do
+    [[ -e "$file" ]] || continue
+    CONTROL="$(tar -xzOf "$file" ./control 2>/dev/null)" || continue
+    control_get Package || continue
+    name="$CF_VALUE"
+    if [[ "${name,,}" == "${package,,}" ]]; then
+      printf '%s\n' "$CONTROL"
+      return 0
+    fi
+  done
+
+  printf '%s: error: package not found: %s\n' "$PROG" "$package" >&2
+  return 1
+}
+
+cmd_list() {
+  if [[ -f "$APM_STATE_FILE" ]]; then
+    cat "$APM_STATE_FILE"
+  fi
+  return 0
+}
+
+main() {
+  if [[ $# -eq 0 ]]; then
+    usage
+    return 2
+  fi
+
+  local cmd="$1"
+  shift
+
+  case "$cmd" in
+    --help|-h|help)
+      usage
+      return 0
+      ;;
+    --version|-v)
+      printf '%s %s\n' "$APM_NAME" "$APM_VERSION"
+      return 0
+      ;;
+    search)
+      cmd_search "$@"
+      return $?
+      ;;
+    info)
+      cmd_info "$@"
+      return $?
+      ;;
+    list|ls)
+      cmd_list "$@"
+      return $?
+      ;;
+    *)
+      printf '%s: error: unknown command: %s\n' "$PROG" "$cmd" >&2
+      usage >&2
+      return 2
+      ;;
+  esac
+}
+
+main "$@"

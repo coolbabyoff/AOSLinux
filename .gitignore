@@ -3,3 +3,6 @@
 /build/toolchain/build/
 /build/toolchain/tools/
 /build/toolchain/sysroot/
+
+# AOS documentation locale (non versionnée par décision utilisateur)
+/docs/

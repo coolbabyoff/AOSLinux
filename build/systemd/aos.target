@@ -1,0 +1,12 @@
+[Unit]
+Description=AOS Operating System
+Documentation=file:///home/aos/AOSLinux/README.md
+# AOS base target: ordered after early system services, before graphical session
+After=systemd-journald.service systemd-udevd.service systemd-networkd.service systemd-resolved.service systemd-timesyncd.service
+After=network-online.target
+Wants=network-online.target
+
+[Install]
+# The boot default symlink (/etc/systemd/system/default.target -> aos.target) is
+# provisioned at install time. The final graphical target will be the AOS KDE
+# Plasma session (Wayland). See docs/ARCHITECTURE.md and desktop/.
