@@ -3,7 +3,7 @@
 > Document de sécurité — AOS Operating System
 > Rôle : Security Agent (phase sécurité)
 
-## État : ⏳ Phase 0 (spécification écrite — durcissements à implémenter)
+## État : 🟡 Phase 0 → Phase 1 (spécification écrite, premiers durcissements implémentés)
 
 ## 1. Threat Model (cible)
 
@@ -42,7 +42,7 @@
 - `systemd-analyze`, scans de vulnérabilités (CVE), `apm verify` (Phase APM)
 
 ## 6. Livrables roadmap
-- [ ] Durcissement kernel (build avec lockdown)
-- [ ] Configuration systemd hardening (services AOS)
-- [ ] Firewall nftables (base)
+- [ ] Durcissement kernel (build avec lockdown) — _Phase 1 en cours : checklist à compléter lors du rebuild kernel_
+- [x] Configuration systemd hardening (services AOS) — _Phase 1 : `build/systemd/systemd.conf` durcissements appliqués (PrivateTmp, PrivateDevices, ProtectHome, ProtectKernelTunables/Logs, ProtectControlGroups)_
+- [x] Firewall nftables (base) — _Phase 1 : `build/security/aos-firewall.nftables` (default-deny inbound)_
 - [ ] Audit de sécurité (CVE) → rapport

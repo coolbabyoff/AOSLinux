@@ -1,0 +1,16 @@
+# AOS base firewall (nftables) — Phase 1 hardening (Security Agent)
+# Default-deny inbound, allow loopback + established, outbound allowed by default.
+table inet aos_filter {
+    chain inbound {
+        type filter hook input priority 0; policy drop;
+        iif "lo" accept
+        ct state invalid drop
+        ct state established,related accept
+        # AOS services (ssh? cockpit? graphical session via wayland socket)
+        # add explicit allows here after service inventory (Phase 1+).
+        drop
+    }
+    chain outbound {
+        type filter hook output priority 0; policy accept;
+    }
+}
