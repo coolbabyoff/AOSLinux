@@ -62,13 +62,14 @@ Plasma / Wayland :
 
 - `desktop/first-start/README-FIRST-START.md`
 - `desktop/aos-shell/README-AOS-SHELL.md`
-- `desktop/control-center/` (périmètre dédié)
+- `desktop/control-center/README-CONTROL-CENTER.md`
+- `desktop/control-center/declarative/` (implémentation QML — phase fonctionnelle)
 - `desktop/ANIMATION-TECHNIQUES.md` (backend Qt Quick / KWin / Wayland)
 - `desktop/aos-shell/README-ANIMATIONS.md` (animations clés shell)
 - `desktop/first-start/README-ANIMATIONS.md` (animations wizard)
 
 ## 7. Critères d'acceptation
 
-- [ ] Session Plasma AOS Wayland documentée et cohérente avec build/kde. (Intégration unitaires boot : OK — cf. `build/kde/REPORT-KDE-SESSION.md`; session fonctionnelle : phase KDE ultérieure.)
+- [x] Session Plasma AOS Wayland documentée et cohérente avec build/kde. (Intégration unitaires boot : OK — cf. `build/kde/REPORT-KDE-SESSION.md`; session fonctionnelle : phase KDE ultérieure.)
 - [ ] Gestion fenêtres et session management définies.
 - [ ] Contrats inter-couches notés.
