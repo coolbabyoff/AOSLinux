@@ -17,14 +17,16 @@
 | T6 | Keyring / secrets exfiltration | Moyen | systemd-vault, file permissions |
 | T7 | Supply chain (toolchain, paquets) | Élevé | GPG signatures AOS, reproducible builds |
 
+## État : 🟡 Phase 0 → Phase 2 (spécification écrite, durcissements Phase 1 implémentés, Phase 2 en cours — rebuild kernel)
+
 ## 2. Hardening kernel (checklist AOS)
 
-- [ ] `CONFIG_SECURITY_LOCKDOWN_LSM=y` + `CONFIG_SECURITY_LOCKDOWN=y` (lockdown mode)
-- [ ] `CONFIG_SECURITY_SELINUX=y` ou AppArmor (AOS vise un SELinux/AppArmor par défaut strict)
-- [ ] Signed kernel modules (`CONFIG_MODULE_SIG`, `CONFIG_MODULE_SIG_ALL`)
-- [ ] `CONFIG_DEBUG_KERNEL` / `CONFIG_DEBUG_INFO` à désactiver en release
-- [ ] Kernel lockdown after early boot (EFI secure boot)
-- [ ] `CONFIG_BINFMT` restrictif (pas de binfmt pour non-libre)
+- [x] `CONFIG_SECURITY_LOCKDOWN_LSM=y` + `CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y` + `CONFIG_LOCK_DOWN_KERNEL_FORCE_INTEGRITY=y` (lockdown integrity mode) — **Phase 2 implémentée** (config `configs/kernel/aos_linux_config`, rebuild en cours : `build/kernel/`)
+- [ ] `CONFIG_SECURITY_SELINUX=y` ou AppArmor (AOS vise un SELinux/AppArmor par défaut strict) — *défaut kernel : SELinux=y conservé*
+- [ ] Signed kernel modules (`CONFIG_MODULE_SIG`, `CONFIG_MODULE_SIG_ALL`, `CONFIG_MODULE_SIG_FORCE`) — **Phase 2 implémentée** (config + rebuild en cours)
+- [ ] `CONFIG_DEBUG_KERNEL` / `CONFIG_DEBUG_INFO` à désactiver en release — **Phase 2 implémentée** (`CONFIG_DEBUG_KERNEL=n`, `CONFIG_DEBUG_INFO_NONE=y`)
+- [ ] Kernel lockdown after early boot (EFI secure boot) — *dépend de l'EFI secure boot réel (Phase bootloader)*
+- [ ] `CONFIG_BINFMT` restrictif (pas de binfmt pour non-libre) — *Phase 2+ (audit userspace)*
 
 ## 3. Hardening userland / systemd
 

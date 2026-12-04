@@ -54,8 +54,12 @@ make olddefconfig ARCH=x86_64
 
 ### 2.3 Options de debug / sécurité présentes (défauts `x86_64_defconfig`)
 
-- `CONFIG_DEBUG_KERNEL=y` (+ `CONFIG_DEBUG_MISC`, `CONFIG_DEBUG_BOOT_PARAMS`, `CONFIG_DEBUG_MEMORY_INIT`, `CONFIG_DEBUG_STACK_USAGE`, `CONFIG_DEBUG_FS`, `CONFIG_DEBUG_WX`, `CONFIG_DEBUG_ENTRY`, …)
-- `CONFIG_SECURITY_SELINUX=y` (+ `SECURITY_SELINUX_BOOTPARAM`, `SECURITY_SELINUX_DEVELOP`, `SECURITY_SELINUX_AVC_STATS`)
+- **Phase 2 — durcissement appliqué** (2026-12-04, via `scripts/config` + `make olddefconfig` + rebuild) :
+  - `CONFIG_SECURITY_LOCKDOWN_LSM=y`, `CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y`, `CONFIG_LOCK_DOWN_KERNEL_FORCE_INTEGRITY=y` (mode integrity par défaut)
+  - `CONFIG_MODULE_SIG=y`, `CONFIG_MODULE_SIG_ALL=y`, `CONFIG_MODULE_SIG_FORCE=y`, `CONFIG_MODULE_SIG_SHA512=y`, `CONFIG_MODULE_SIG_KEY="certs/signing_key.pem"`, `CONFIG_MODULE_SIG_KEY_TYPE_RSA=y`
+  - `CONFIG_DEBUG_KERNEL=n` (`CONFIG_DEBUG_INFO_NONE=y`)
+  - `CONFIG_SECURITY_SELINUX=y` (+ `SECURITY_SELINUX_BOOTPARAM`, `SECURITY_SELINUX_DEVELOP`, `SECURITY_SELINUX_AVC_STATS`)
+  - `CONFIG_BTRFS_FS=y` (ajouté par Kernel Agent)
 - `CONFIG_CRASH_DUMP=y`, `CONFIG_CRASH_HOTPLUG=y`, `CONFIG_CRASH_RESERVE=y`
 - `CONFIG_RANDOMIZE_BASE=y` (`CONFIG_COMPAT_RANDSTRUCT_NONE`? voir config)
 
@@ -118,8 +122,8 @@ Livrés dans `/home/aos/AOSLinux/build/kernel/install/` :
 
 La config kernel AOS est en cours de finalisation. **Avant intégration effective dans `boot/`** (Phase 2 — Kernel de l'OS), l'utilisateur doit valider :
 
-1. **Mode debug** : `CONFIG_DEBUG_KERNEL=y` et suite (`DEBUG_MISC`, `DEBUG_BOOT_PARAMS`, `DEBUG_MEMORY_INIT`, `DEBUG_STACK_USAGE`, `DEBUG_FS`, …) — actifs par défaut via `x86_64_defconfig`. À désactiver pour un noyau de production AOS ?
-2. **Sécurité** : `CONFIG_SECURITY_SELINUX=y` — politique SELinux à valider/adapter.
+1. **Mode debug** : `CONFIG_DEBUG_KERNEL=y` et suite (`DEBUG_MISC`, `DEBUG_BOOT_PARAMS`, `DEBUG_MEMORY_INIT`, `DEBUG_STACK_USAGE`, `DEBUG_FS`, …) — actifs par défaut via `x86_64_defconfig`. **Désactivé en Phase 2** (`CONFIG_DEBUG_KERNEL=n`, `CONFIG_DEBUG_INFO_NONE=y`) — durcissement release appliqué.
+2. **Sécurité** : `CONFIG_SECURITY_SELINUX=y` — politique SELinux à valider/adapter. *(Enforcement kernel : lockdown integrity activé — Phase 2 ; politique userspace à valider)*
 3. **Crash dump** : `CONFIG_CRASH_DUMP=y`, `CONFIG_CRASH_RESERVE=y`.
 4. **EFI** : `CONFIG_EFIVAR_FS=m` — le système de variables EFI (`/sys/firmware/efi/efivars`) n'est **pas** activé ; requis pour un boot UEFI complet avec systemd (`initrd` + `efivarfs`). À activer (`CONFIG_EFIVAR_FS=y`) ?
 5. **Initramfs** : `CONFIG_INITRAMFS_SOURCE=""` — **aucun initramfs n'a été construit** (`/home/aos/AOSLinux/build/initramfs/` ou similaire à créer).

@@ -54,7 +54,6 @@ default.target
 - [x] **Phase KDE — livrable lanceur de session** : `build/kde/aos-kde-session.sh`
       (wrapper Wayland : XDG_SESSION_TYPE/DESKTOP, exec `startplasma-wayland`).
 - [x] `aos-desktop.service` : `ExecStart=/usr/bin/aos-kde-session` (aligné).
-- [x] Chaîne boot → graphical session → desktop documentée.
 - [ ] Session KDE Plasma fonctionnelle (Wayland) derrière le default.target —
       phase ultérieure (build compositor + session réelle).
 - [ ] Test boot complet avec la chaîne graphique (QEMU).
