@@ -13,9 +13,9 @@ Wants=systemd-logind.service
 Type=simple
 # AOS graphical session: launch the KDE Plasma session (Wayland compositor KWin
 # via plasma-workspace). The session environment (XDG_RUNTIME_DIR, user bus)
-# is provided by systemd-logind user session; a dedicated launcher
-# (aos-kde-session / dbus-run-session) may wrap this at install time.
-ExecStart=/usr/bin/startplasma-wayland
+# is provided by systemd-logind user session; the AOS launcher wraps
+# startplasma-wayland with the required defaults (see build/kde/aos-kde-session.sh).
+ExecStart=/usr/bin/aos-kde-session
 
 [Install]
 # The default.target of the AOS system should pull in the graphical session

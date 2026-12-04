@@ -48,8 +48,12 @@ default.target
       `default.target → graphical.target → graphical-session.target →
       aos-desktop.service`.
 - [x] `aos-desktop.service` : syntaxe validée via `systemd-analyze verify`
-      (seul avertissement attendu : `/usr/bin/startplasma-wayland` absent du
-      build host — présent sur le système AOS cible lors de la phase KDE).
+      (seul avertissement attendu : `/usr/bin/aos-kde-session` absent du build host
+      — présent sur le système AOS cible lors de la phase KDE fonctionnelle).
+- [x] Chaîne boot → graphical session → desktop documentée.
+- [x] **Phase KDE — livrable lanceur de session** : `build/kde/aos-kde-session.sh`
+      (wrapper Wayland : XDG_SESSION_TYPE/DESKTOP, exec `startplasma-wayland`).
+- [x] `aos-desktop.service` : `ExecStart=/usr/bin/aos-kde-session` (aligné).
 - [x] Chaîne boot → graphical session → desktop documentée.
 - [ ] Session KDE Plasma fonctionnelle (Wayland) derrière le default.target —
       phase ultérieure (build compositor + session réelle).
