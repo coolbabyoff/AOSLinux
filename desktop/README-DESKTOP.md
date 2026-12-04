@@ -2,7 +2,7 @@
 
 > Document d'architecture desktop — Interface graphique AOS (GUI Agent)
 > Périmètre : `desktop/`, `build/kde/` (hors design), `iso/`
-> Statut : Phase de conception (livrable Phase GUI — Étape 1)
+> Statut : Phase de conception (livrable Phase GUI — Étape 1) + intégration boot graphique en cours
 
 ## 1. Vue d'ensemble
 
@@ -35,7 +35,7 @@ Plasma / Wayland :
 | Session | Session Wayland KDE Plasma nommée « AOS » (à définir côté KDE Agent) |
 | Compositor | KWin en mode Wayland |
 | Affichage | Wayland (DRM/KMS + GBM/EGL), fallback X11 documenté en cas de fallback pilote |
-| Démarrage | SDDM (ou gestionnaire AOS) → session Plasma AOS |
+| Démarrage | Direct via systemd (graphical-session.target → aos-desktop.service → startplasma-wayland) — décision AOS (cf. `build/kde/REPORT-KDE-SESSION.md`), pas de display manager intermédiaire |
 | Services | systemd user units pour applets, notifications, etc. |
 
 ## 3. Gestion des fenêtres
@@ -69,6 +69,6 @@ Plasma / Wayland :
 
 ## 7. Critères d'acceptation
 
-- [ ] Session Plasma AOS Wayland documentée et cohérente avec build/kde.
+- [ ] Session Plasma AOS Wayland documentée et cohérente avec build/kde. (Intégration unitaires boot : OK — cf. `build/kde/REPORT-KDE-SESSION.md`; session fonctionnelle : phase KDE ultérieure.)
 - [ ] Gestion fenêtres et session management définies.
 - [ ] Contrats inter-couches notés.

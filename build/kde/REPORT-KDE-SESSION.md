@@ -44,7 +44,12 @@ default.target
 
 ## 6. État
 
-- [x] Wiring des unités systemd graphiques complet et cohérent.
+- [x] Wiring des unités systemd graphiques complet et cohérent :
+      `default.target → graphical.target → graphical-session.target →
+      aos-desktop.service`.
+- [x] `aos-desktop.service` : syntaxe validée via `systemd-analyze verify`
+      (seul avertissement attendu : `/usr/bin/startplasma-wayland` absent du
+      build host — présent sur le système AOS cible lors de la phase KDE).
 - [x] Chaîne boot → graphical session → desktop documentée.
 - [ ] Session KDE Plasma fonctionnelle (Wayland) derrière le default.target —
       phase ultérieure (build compositor + session réelle).
