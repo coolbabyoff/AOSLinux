@@ -37,7 +37,8 @@ en tant que phase fonctionnelle distincte de la phase d'intégration (design).
 
 - [x] Design session + unités + launcher (Phase KDE integration) ✅
 - [x] Plan d'implémentation (Phase KDE fonctionnelle) — ce document
-- [ ] Build compositor + session fonctionnelle — **phase à réaliser** (build cross KDE à planifier).
+- [ ] Build compositor + session fonctionnelle — **phase à réaliser** (build cross KDE à planifier)
+  - ⚠️ Préparation : sources KDE clonées (`build/kde/sources/{kwin,plasma-workspace}`), Qt6 requis (`/usr/lib/x86_64-linux-gnu/cmake/` sans Qt6, `qmake6` absent) → build cross **infeasible dans l'environnement courant sans ajout Qt6**.
 
 ## 6. Prochaines actions
 
