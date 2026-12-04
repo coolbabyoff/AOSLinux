@@ -1,0 +1,23 @@
+[Unit]
+Description=AOS Desktop Session (KDE Plasma)
+Documentation=file:///home/aos/AOSLinux/README.md
+# AOS graphical session: started after basic/system targets, hosts the KDE Plasma Wayland session
+After=graphical-session.target
+Requires=graphical-session.target
+After=network.target
+Wants=network.target
+After=systemd-logind.service
+Wants=systemd-logind.service
+
+[Service]
+Type=simple
+# AOS graphical session: launch the KDE Plasma session (Wayland compositor KWin
+# via plasma-workspace). The session environment (XDG_RUNTIME_DIR, user bus)
+# is provided by systemd-logind user session; a dedicated launcher
+# (aos-kde-session / dbus-run-session) may wrap this at install time.
+ExecStart=/usr/bin/startplasma-wayland
+
+[Install]
+# The default.target of the AOS system should pull in the graphical session
+# (through graphical-session.target -> the AOS desktop session unit).
+WantedBy=graphical.target

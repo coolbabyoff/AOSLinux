@@ -1,0 +1,13 @@
+[Unit]
+Description=AOS Graphical Session
+Documentation=file:///home/aos/AOSLinux/README.md
+# AOS graphical session layer: ordered after the AOS base target, before the desktop session
+After=aos.target
+Wants=aos.target
+Before=aos-desktop.service
+
+[Install]
+# Final AOS boot default graphical chain:
+# default.target -> graphical.target -> graphical-session.target -> aos-desktop.service
+# -> KDE Plasma (Wayland) session (see build/systemd/units/aos-desktop.service).
+WantedBy=graphical.target
