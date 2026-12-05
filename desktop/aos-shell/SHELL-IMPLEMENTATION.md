@@ -49,6 +49,7 @@ d'intégration (design) et de la phase fonctionnelle (compositor).
   - ANIM-01 — Lanceur AOS overlay : `desktop/aos-shell/declarative/AOSLauncher.qml` ✅
   - ANIM-02 — Quick Settings / panel popup : `desktop/aos-shell/declarative/AOSQuickSettings.qml` ✅
   - ANIM-04 — Toast / notification : `desktop/aos-shell/declarative/AOSNotifications.qml` ✅
+  - ANIM-05 — Lock screen / unlock : `desktop/aos-shell/declarative/AOSLockScreen.qml` ✅
 - [ ] Implémentation Shell (code/build complète — Qt6 + compositor KDE Wayland) — phase
       fonctionnelle ultérieure (cf. `build/kde/PLASMA-IMPLEMENTATION.md` — build cross bloqué
       sur Qt6 dans l'environnement courant).
